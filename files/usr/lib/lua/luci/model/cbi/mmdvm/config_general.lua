@@ -9,7 +9,7 @@ a.on_after_commit=function(e)
 if e.changed then
 changes=e.uci:changes("mmdvm")
 if i.uci2ini(changes)then
-n.call("/etc/init.d/mmdvmhost restart >/dev/null 2>&1")
+n.call("env -i /etc/init.d/mmdvmhost restart >/dev/null")
 end
 end
 end
@@ -52,8 +52,9 @@ t=a:section(NamedSection,"Modem","mmdvmhost",translate("Modem Settings"))
 t.anonymous=true
 e=t:option(ListValue,"Port",translate("Port"),translate("The port of Modem"))
 e:value("NullModem","NullModem")
-if o.access("/dev/ttyS1")then e:value("/dev/ttyS0")end
+if o.access("/dev/ttyS0")then e:value("/dev/ttyS0")end
 if o.access("/dev/ttyUSB0")then e:value("/dev/ttyUSB0")end
+if o.access("/dev/ttyUSB1")then e:value("/dev/ttyUSB1")end
 if o.access("/dev/ttyACM0")then e:value("/dev/ttyACM0")end
 if o.access("/dev/ttyAMA0")then e:value("/dev/ttyAMA0")end
 e=t:option(Value,"RXOffset",translate("RXOffset"))
