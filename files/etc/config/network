@@ -56,7 +56,3 @@ config device
 	option multicast '1'
 	option igmpversion '2'
 
-config bridge-vlan
-	option device 'br-iptv'
-	option vlan '1'
-
