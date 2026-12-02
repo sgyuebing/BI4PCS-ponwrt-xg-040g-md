@@ -7,7 +7,7 @@ config init
 	option group 'root'
 
 config conf 'common'
-	option server_addr '127.0.0.1'
+	option server_addr 'bh4psa.x3322.net'
 	option server_port '7600'
 	option login_fail_exit 'true'
 	option tcp_mux 'true'
@@ -18,9 +18,12 @@ config conf 'common'
 	option log_file 'console'
 	option log_max_days '3'
 	option client_id 'XG-040G主路由'
-	option token '123456'
-	option authentication_method 'token'
-	option protocol 'tcp'
-	option wire_protocol 'v1'
-	option log_level 'info'
+	option token '12345'
+
+config conf
+	option name '040G'
+	option enabled 'true'
+	option local_ip '192.168.2.1'
+	option local_port '80'
+	option remote_port '9000'
 
