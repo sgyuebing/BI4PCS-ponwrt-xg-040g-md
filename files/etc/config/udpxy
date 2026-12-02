@@ -1,0 +1,17 @@
+
+config udpxy
+	option respawn '1'
+	option port '4020'
+	option bind 'br-lan'
+	option disabled '1'
+	option max_clients '20'
+	option source 'ct-iptv-mc'
+
+config udpxy
+	option respawn '1'
+	option bind 'br-lan'
+	option port '4021'
+	option source 'lan3'
+	option disabled '0'
+	option max_clients '20'
+

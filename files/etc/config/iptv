@@ -1,0 +1,4 @@
+
+config iptv 'config'
+	option enabled '0'
+
