@@ -5,7 +5,6 @@ config udpxy
 	option bind 'br-lan'
 	option disabled '1'
 	option max_clients '20'
-	option source 'ct-iptv-mc'
 
 config udpxy
 	option respawn '1'
