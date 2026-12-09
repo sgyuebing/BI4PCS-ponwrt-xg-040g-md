@@ -1,3 +1,4 @@
+![精简自用，请自己 FORK 后编译固件!!!](assets/fork-build-warning.svg)
 
 # Nokia XG-040G-MD 精简版 PonWrt 固件
 
