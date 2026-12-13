@@ -1,13 +1,10 @@
 
 config defaults
-	option syn_flood '1'
-	option input 'REJECT'
+	option input 'ACCEPT'
 	option output 'ACCEPT'
 	option forward 'REJECT'
-	option flow_offloading '1'
-	option flow_offloading_hw '1'
 	option fullcone '1'
-	option fullcone6 '0'
+	option synflood_protect '1'
 
 config zone
 	option name 'lan'
@@ -122,18 +119,13 @@ config rule
 	option proto 'udp'
 	option target 'ACCEPT'
 
-config include 'socat'
-	option type 'script'
-	option path '/var/etc/socat.include'
-	option reload '1'
-
 config include 'luci_iptv'
 	option type 'nftables'
 	option position 'ruleset-append'
 	option path '/etc/iptv.nft'
 	option enabled '0'
- 
- config redirect
+
+config redirect
 	option dest 'lan'
 	option target 'DNAT'
 	option name 'XG-040G'
@@ -214,4 +206,13 @@ config redirect
 	option dest_ip '192.168.2.1'
 	option dest_port '1723'
 	list proto 'tcp'
+
+config include 'luci_app_pptp_server'
+	option type 'script'
+	option path '/var/etc/pptpd.include'
+
+config include 'socat'
+	option type 'script'
+	option path '/var/etc/socat.include'
+	option reload '1'
 

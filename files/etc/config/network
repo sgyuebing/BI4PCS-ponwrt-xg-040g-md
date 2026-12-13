@@ -44,3 +44,9 @@ config interface 'SDYX'
 	option broadcast '10.94.255.255'
 	option defaultroute '0'
 	option netmask '255.255.0.0'
+	option force_link '0'
+
+config device
+	option name 'lan3'
+	option igmpversion '2'
+

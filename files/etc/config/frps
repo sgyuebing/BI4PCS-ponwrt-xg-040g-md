@@ -5,6 +5,7 @@ config init
 	option respawn '1'
 	option user 'root'
 	option group 'root'
+	option enabled '1'
 
 config conf 'common'
 	option bind_addr '0.0.0.0'

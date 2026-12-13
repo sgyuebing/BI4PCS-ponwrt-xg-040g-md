@@ -1,13 +1,8 @@
-#
-# Please read https://openwrt.org/docs/guide-user/base-system/ddns
-#
-config ddns "global"
-	option ddns_dateformat "%F %R"
-#	option ddns_rundir "/var/run/ddns"
-#	option ddns_logdir "/var/log/ddns"
-	option ddns_loglines "250"
-	option upd_privateip "0"
 
+config ddns 'global'
+	option ddns_dateformat '%F %R'
+	option ddns_loglines '250'
+	option upd_privateip '0'
 
 config service 'IPTV'
 	option service_name 'oray.com'
@@ -30,6 +25,7 @@ config service 'IPTV'
 	option domain 'yuebing.iask.in'
 	option username 'qzyuebing'
 	option lookup_host 'yuebing.iask.in'
+	option retry_max_count '0'
 
 config service 'OSCAM'
 	option service_name 'oray.com'
@@ -52,3 +48,5 @@ config service 'OSCAM'
 	option domain 'oscam.picp.net'
 	option username 'yuebing210'
 	option lookup_host 'oscam.picp.net'
+	option retry_max_count '0'
+
