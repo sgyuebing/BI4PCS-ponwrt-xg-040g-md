@@ -49,4 +49,5 @@ config interface 'SDYX'
 config device
 	option name 'lan3'
 	option igmpversion '2'
+	option ipv6 '0'
 

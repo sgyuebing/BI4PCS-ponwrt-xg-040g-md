@@ -31,6 +31,7 @@ config dhcp 'lan'
 	option dhcpv4 'server'
 	option max_preferred_lifetime '2700'
 	option max_valid_lifetime '5400'
+	option leasetime '1h'
 
 config dhcp 'wan'
 	option interface 'wan'
