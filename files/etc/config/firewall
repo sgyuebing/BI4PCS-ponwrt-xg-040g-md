@@ -216,3 +216,13 @@ config include 'socat'
 	option path '/var/etc/socat.include'
 	option reload '1'
 
+config redirect
+	option dest 'lan'
+	option target 'DNAT'
+	option name 'YSF2DNR'
+	list proto 'udp'
+	option src 'wan'
+	option src_dport '43300'
+	option dest_ip '192.168.2.1'
+	option dest_port '43300'
+
