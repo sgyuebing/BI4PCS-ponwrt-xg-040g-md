@@ -16,3 +16,8 @@
 # Add a feed source
 #echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
 #echo 'src-git passwall https://github.com/xiaorouji/openwrt-passwall' >>feeds.conf.default
+
+# 上游 packages 已删除 lang/rust（3a9f8b5d），而 ponwrt 树没有主树 rust 支持，
+# 把 packages feed 钉到删除之前的提交，恢复 rust-package.mk
+sed -i 's|^src-git packages https://github.com/immortalwrt/packages.git$|src-git packages https://github.com/immortalwrt/packages.git;1d995816|' feeds.conf.default
+grep -q 'packages.git;1d995816' feeds.conf.default || { echo "pin packages feed failed"; exit 1; }
