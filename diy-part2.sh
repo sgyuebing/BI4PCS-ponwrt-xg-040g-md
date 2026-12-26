@@ -56,3 +56,7 @@ rm -f feeds/luci/modules/luci-mod-network/htdocs/luci-static/resources/view/netw
 fi
 grep -n 'download-ci-llvm' "$RUST_MK" || true
 
+# 换 Rust 工具链：上游定期清理LLVM artifacts使得llvm.download-ci-llvm = true失败
+rm -rf feeds/packages/lang/rust && echo "Update rust latest version"
+git clone https://github.com/sbwml/packages_lang_rust feeds/packages/lang/rust
+
